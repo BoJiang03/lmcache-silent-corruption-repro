@@ -1,0 +1,4 @@
+ARG BASE
+FROM ${BASE}
+COPY patch_preempt.py /tmp/patch_preempt.py
+RUN python3 /tmp/patch_preempt.py /usr/local/lib/python3.14/dist-packages/lmcache/inprocess/integration/vllm/vllm_v1_adapter.py

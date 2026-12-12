@@ -1,0 +1,47 @@
+== control: lmcache-repro/vllm035:6d82647e-p2, request 2 from vLLM GPU prefix cache
+   password  64/64        -0.1137 -> -0.1104   ' mango-4417\nOkay, let me try to figure o' | ' mango-4417\nOkay, let me try to figure o'
+   list      64/64        -0.0364 -> -0.0338   " Item 10, green box.\nOkay, let's see. Th" | " Item 10, green box.\nOkay, let's see. Th"
+== lmcache: lmcache-repro/vllm035:6d82647e-p1, request 2 from lmcache
+   password  10/64        -0.1137 -> -0.1487   ' mango-4417\nOkay, let me try to figure o' | " mango-4417\nOkay, let's see. The user pr"
+   list      7/64         -0.0364 -> -0.0019   " Item 10, green box.\nOkay, let's see. Th" | ' Item 10, green box.\n\nWait, let me check'
+   LMCache hit tokens: 0, need to load: 0 (vllm_v1_adapter.py:1480:lmcache.inprocess.integration.vllm.vllm_v1_adapter)
+   LMCache hit tokens: 0, need to load: 0 (vllm_v1_adapter.py:1480:lmcache.inprocess.integration.vllm.vllm_v1_adapter)
+   LMCache hit tokens: 9216, need to load: 9216 (vllm_v1_adapter.py:1480:lmcache.inprocess.integration.vllm.vllm_v1_adapter)
+   LMCache hit tokens: 0, need to load: 0 (vllm_v1_adapter.py:1480:lmcache.inprocess.integration.vllm.vllm_v1_adapter)
+   LMCache hit tokens: 8704, need to load: 8704 (vllm_v1_adapter.py:1480:lmcache.inprocess.integration.vllm.vllm_v1_adapter)
+   LMCache hit tokens: 9216, need to load: 9216 (vllm_v1_adapter.py:1480:lmcache.inprocess.integration.vllm.vllm_v1_adapter)
+== lmcache-fix: lmcache-repro/vllm035:6d82647e-p2, request 2 from lmcache
+   password  64/64        -0.1137 -> -0.1120   ' mango-4417\nOkay, let me try to figure o' | ' mango-4417\nOkay, let me try to figure o'
+   list      64/64        -0.0364 -> -0.0319   " Item 10, green box.\nOkay, let's see. Th" | " Item 10, green box.\nOkay, let's see. Th"
+   LMCache hit tokens: 0, need to load: 0 (vllm_v1_adapter.py:1480:lmcache.inprocess.integration.vllm.vllm_v1_adapter)
+   LMCache hit tokens: 0, need to load: 0 (vllm_v1_adapter.py:1480:lmcache.inprocess.integration.vllm.vllm_v1_adapter)
+   LMCache hit tokens: 9216, need to load: 9216 (vllm_v1_adapter.py:1480:lmcache.inprocess.integration.vllm.vllm_v1_adapter)
+   LMCache hit tokens: 0, need to load: 0 (vllm_v1_adapter.py:1480:lmcache.inprocess.integration.vllm.vllm_v1_adapter)
+   LMCache hit tokens: 8704, need to load: 8704 (vllm_v1_adapter.py:1480:lmcache.inprocess.integration.vllm.vllm_v1_adapter)
+   LMCache hit tokens: 9216, need to load: 9216 (vllm_v1_adapter.py:1480:lmcache.inprocess.integration.vllm.vllm_v1_adapter)
+
+run          prompt    same tokens  first-token logprob  request 1 | request 2
+control      password  64/64        -0.1137 -> -0.1104   ' mango-4417\nOkay, let me try to figure o' | ' mango-4417\nOkay, let me try to figure o'
+control      list      64/64        -0.0364 -> -0.0338   " Item 10, green box.\nOkay, let's see. Th" | " Item 10, green box.\nOkay, let's see. Th"
+lmcache-fix  password  64/64        -0.1137 -> -0.1120   ' mango-4417\nOkay, let me try to figure o' | ' mango-4417\nOkay, let me try to figure o'
+lmcache-fix  list      64/64        -0.0364 -> -0.0319   " Item 10, green box.\nOkay, let's see. Th" | " Item 10, green box.\nOkay, let's see. Th"
+lmcache      password  10/64        -0.1137 -> -0.1487   ' mango-4417\nOkay, let me try to figure o' | " mango-4417\nOkay, let's see. The user pr"
+lmcache      list      7/64         -0.0364 -> -0.0019   " Item 10, green box.\nOkay, let's see. Th" | ' Item 10, green box.\n\nWait, let me check'
+== control: lmcache-repro/vllm035:6d82647e-p2, request 2 from vLLM GPU prefix cache
+   password  7/7          -0.0067 -> -0.0076   ' mango-4417' | ' mango-4417'
+   list      64/64        -0.1109 -> -0.1115   ' Item 208, green.\n```\n\n**Wait, I need to' | ' Item 208, green.\n```\n\n**Wait, I need to'
+== lmcache: lmcache-repro/vllm035:6d82647e-p2, request 2 from lmcache
+   password  7/7          -0.0067 -> -0.0001   ' mango-4417' | ' mango-4417'
+   list      7/64         -0.1109 -> -0.1111   ' Item 208, green.\n```\n\n**Wait, I need to' | ' Item 208, green box.\n```\n\n**Wait, I nee'
+   LMCache hit tokens: 0, need to load: 0 (vllm_v1_adapter.py:1480:lmcache.inprocess.integration.vllm.vllm_v1_adapter)
+   LMCache hit tokens: 0, need to load: 0 (vllm_v1_adapter.py:1480:lmcache.inprocess.integration.vllm.vllm_v1_adapter)
+   LMCache hit tokens: 8704, need to load: 8704 (vllm_v1_adapter.py:1480:lmcache.inprocess.integration.vllm.vllm_v1_adapter)
+   LMCache hit tokens: 0, need to load: 0 (vllm_v1_adapter.py:1480:lmcache.inprocess.integration.vllm.vllm_v1_adapter)
+   LMCache hit tokens: 0, need to load: 0 (vllm_v1_adapter.py:1480:lmcache.inprocess.integration.vllm.vllm_v1_adapter)
+   LMCache hit tokens: 8704, need to load: 8704 (vllm_v1_adapter.py:1480:lmcache.inprocess.integration.vllm.vllm_v1_adapter)
+
+run          prompt    same tokens  first-token logprob  request 1 | request 2
+control      password  7/7          -0.0067 -> -0.0076   ' mango-4417' | ' mango-4417'
+control      list      64/64        -0.1109 -> -0.1115   ' Item 208, green.\n```\n\n**Wait, I need to' | ' Item 208, green.\n```\n\n**Wait, I need to'
+lmcache      password  7/7          -0.0067 -> -0.0001   ' mango-4417' | ' mango-4417'
+lmcache      list      7/64         -0.1109 -> -0.1111   ' Item 208, green.\n```\n\n**Wait, I need to' | ' Item 208, green box.\n```\n\n**Wait, I nee'

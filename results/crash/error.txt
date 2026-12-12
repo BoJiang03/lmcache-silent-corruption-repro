@@ -1,0 +1,2 @@
+(EngineCore pid=494) ERROR 12-12 14:51:13 [core.py:1810]     raise AttributeError(
+(EngineCore pid=494) ERROR 12-12 14:51:13 [core.py:1810] AttributeError: Unable to determine preemption status for request cmpl-bd47c278b9ba7676-0-af9a065e. This might be due to an unsupported vLLM version.

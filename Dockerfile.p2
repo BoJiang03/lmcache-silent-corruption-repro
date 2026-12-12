@@ -1,0 +1,4 @@
+ARG BASE
+FROM ${BASE}
+COPY patch_fused_v2.py /tmp/patch_fused_v2.py
+RUN python3 /tmp/patch_fused_v2.py /usr/local/lib/python3.14/dist-packages/lmcache/inprocess/v1/gpu_connector/gpu_connectors.py
